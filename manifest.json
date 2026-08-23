@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "statePath": ".skillctl/state.json",
+  "targets": {
+    "codex": {
+      "path": "~/.agents/skills",
+      "enabled": true
+    },
+    "claude": {
+      "path": "~/.claude/skills",
+      "enabled": true
+    }
+  },
+  "sources": {
+    "android-official": {
+      "path": "sources/android-official",
+      "url": "https://github.com/android/skills.git",
+      "branch": "main",
+      "catalog": {
+        "type": "codex-plugin",
+        "path": ".codex-plugin/plugin.json"
+      }
+    },
+    "android-community": {
+      "path": "sources/android-community",
+      "url": "https://github.com/new-silvermoon/awesome-android-agent-skills.git",
+      "branch": "main",
+      "catalog": {
+        "type": "scan",
+        "roots": [
+          ".github/skills"
+        ]
+      }
+    },
+    "amplitude": {
+      "path": "sources/amplitude",
+      "url": "https://github.com/amplitude/builder-skills.git",
+      "branch": "main"
+    },
+    "borghei": {
+      "path": "sources/borghei",
+      "url": "https://github.com/borghei/Claude-Skills.git",
+      "branch": "main"
+    }
+  },
+  "collections": [
+    {
+      "id": "engineering/android-official",
+      "source": "android-official",
+      "include": "all",
+      "exclude": []
+    },
+    {
+      "id": "engineering/android-community",
+      "source": "android-community",
+      "include": "all",
+      "exclude": []
+    },
+    {
+      "id": "product/amplitude",
+      "source": "amplitude",
+      "include": [
+        "product-skills/skills/jobs-to-be-done",
+        {
+          "path": "product-skills/skills/discover-opportunities",
+          "warnings": [
+            "This workflow expects Amplitude analytics data and tools; Firebase alone does not satisfy that dependency."
+          ]
+        },
+        "product-skills/skills/craft-discovery-synthesis",
+        "product-skills/skills/craft-experiment-design",
+        "product-skills/skills/prioritize"
+      ],
+      "exclude": []
+    },
+    {
+      "id": "analytics/borghei",
+      "source": "borghei",
+      "include": [
+        "product-team/product-analytics",
+        "project-management/execution/activation-funnel",
+        "project-management/execution/north-star-metric",
+        "product-team/ab-test-setup"
+      ],
+      "exclude": []
+    }
+  ]
+}
