@@ -75,16 +75,16 @@ Every mutating link command supports target selection with `--agent`. `plan`,
 
 ## Selection policy
 
-The initial manifest installs 47 skills:
+The initial manifest installs 46 skills:
 
-- all 21 skills published in Google's Android Codex plugin catalog;
+- 20 explicitly selected skills from Google's Android repository;
 - all 17 skills under the community Android repository's `.github/skills`;
 - five explicitly selected Amplitude product skills;
 - four explicitly selected Borghei analytics/product skills.
 
-Android collections use `"include": "all"`, so a newly published upstream
-skill becomes desired after a manual update. Explicit product and analytics
-collections do not automatically grow.
+The community Android collection uses `"include": "all"`, so a newly published
+upstream skill becomes desired after a manual update. Explicit collections,
+including Google's, do not automatically grow.
 
 `discover-opportunities` is kept in the requested set, but it expects Amplitude
 analytics data and tools. `doctor` reports this as a non-blocking warning because
